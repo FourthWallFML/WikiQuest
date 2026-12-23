@@ -1,0 +1,6 @@
+{
+  "name": "WikiQuest",
+  "description": "A Wikipedia-powered trivia game that generates live multiple-choice questions from real encyclopedia articles and tracks your scores and streaks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

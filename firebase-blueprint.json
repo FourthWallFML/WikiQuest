@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "UserStats": {
+      "title": "UserStats",
+      "description": "Cumulative trivia statistics and high scores for a signed-in WikiQuest player.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown on the player profile."
+        },
+        "totalGames": {
+          "type": "integer",
+          "description": "Total completed trivia rounds."
+        },
+        "totalCorrect": {
+          "type": "integer",
+          "description": "Cumulative count of correctly answered questions."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Cumulative count of answered questions."
+        },
+        "highScore": {
+          "type": "integer",
+          "description": "Highest single-round score achieved."
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Longest consecutive correct answer streak."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Lifetime points earned across all rounds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp() upon profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "totalGames",
+        "totalCorrect",
+        "totalQuestions",
+        "highScore",
+        "bestStreak",
+        "totalScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizSession": {
+      "title": "QuizSession",
+      "description": "A completed Wikipedia trivia round saved to the player's history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "topicTitle": {
+          "type": "string",
+          "description": "Topic, category, or daily edition name for the round."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["RANDOM", "CATEGORY", "TOPIC", "DAILY", "DATABASE"],
+          "description": "Wikipedia discovery or custom question database mode used for the round."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EXPLORER", "SCHOLAR", "ARCHIVIST"],
+          "description": "Difficulty level selected for the round."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Total points scored in this round."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correctly answered questions."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total number of questions in the round."
+        },
+        "maxStreak": {
+          "type": "integer",
+          "description": "Longest consecutive correct streak in this round."
+        },
+        "articleTitles": {
+          "type": "array",
+          "description": "Bounded list (max 10) of Wikipedia article titles featured in the round."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp() when the round finished."
+        }
+      },
+      "required": [
+        "userId",
+        "topicTitle",
+        "mode",
+        "difficulty",
+        "score",
+        "correctCount",
+        "totalQuestions",
+        "maxStreak",
+        "articleTitles",
+        "createdAt"
+      ]
+    },
+    "BookmarkedFact": {
+      "title": "BookmarkedFact",
+      "description": "A Wikipedia trivia fact and source link saved by the player to their Vault.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "articleTitle": {
+          "type": "string",
+          "description": "Title of the source Wikipedia article."
+        },
+        "question": {
+          "type": "string",
+          "description": "The trivia question text."
+        },
+        "answer": {
+          "type": "string",
+          "description": "The correct answer text."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Concise explanation or fun fact from the Wikipedia article."
+        },
+        "wikiUrl": {
+          "type": "string",
+          "description": "Direct link to the source Wikipedia article."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Optional Wikipedia article thumbnail URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp() when bookmarked."
+        }
+      },
+      "required": [
+        "userId",
+        "articleTitle",
+        "question",
+        "answer",
+        "explanation",
+        "wikiUrl",
+        "createdAt"
+      ]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "A user-imported or curated trivia question stored in the player's personal question bank.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "question": {
+          "type": "string",
+          "description": "The trivia question text."
+        },
+        "correctAnswer": {
+          "type": "string",
+          "description": "The single correct answer."
+        },
+        "alternativeAnswers": {
+          "type": "array",
+          "description": "Bounded list (max 8) of distractor answers used for multiple choice mode."
+        },
+        "theme": {
+          "type": "string",
+          "description": "Primary theme of the question (e.g., Mythologie, Ruimte & Astronomie)."
+        },
+        "subTheme": {
+          "type": "string",
+          "description": "Specific sub-theme (e.g., Griekse mythologie, Zonnestelsel)."
+        },
+        "curated": {
+          "type": "boolean",
+          "description": "Whether the user marked this question as a good quiz question (curated)."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Whether the user verified the question and answer as factually correct."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Optional difficulty level (e.g., EXPLORER, SCHOLAR, ARCHIVIST)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional image URL shown with the trivia question."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written upon import/creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written on every edit or flag toggle."
+        }
+      },
+      "required": [
+        "userId",
+        "question",
+        "correctAnswer",
+        "alternativeAnswers",
+        "theme",
+        "subTheme",
+        "curated",
+        "verified",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserStats"
+      },
+      "description": "Per-user cumulative trivia profile and high-score document."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/QuizSession"
+      },
+      "description": "Completed Wikipedia trivia rounds owned by the user."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": {
+        "$ref": "#/entities/BookmarkedFact"
+      },
+      "description": "Saved Wikipedia trivia facts and source citations owned by the user."
+    },
+    "/users/{userId}/customQuestions/{questionId}": {
+      "schema": {
+        "$ref": "#/entities/CustomQuestion"
+      },
+      "description": "User-owned custom trivia question bank imported via JSON."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-wikiques-91c9fd61-49f3-4fc9-a924-e793f57a9c09</string>
+    <string name="recaptcha_site_key" translatable="false">6LctpEwuAAAAAADFiQWY02eVwr8Vox7asAjVpHe0</string>
+</resources>
